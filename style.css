@@ -1,10 +1,15 @@
 :root {
-    --bg-color: #f8f9fa; /* Cooler light background */
-    --pattern-color: #cbd5e1; /* Dot color */
-    --black: #111111;
+    --bg-main: #f8f9fa;
+    --bg-color: #f8f9fa;
+    --accent-red: #ea5033;
     --pure-black: #000000;
+    --black: #111111;
     --white: #ffffff;
-    --accent-red: #ea5033; /* The signature red/orange color */
+    --gray: #e0e0e0;
+    
+    --border-thick: 3px solid var(--black);
+    --shadow-neo: 6px 6px 0px var(--black);
+    --shadow-neo-sm: 4px 4px 0px var(--black);
     
     --font-heading: 'Space Grotesk', sans-serif;
     --font-body: 'Inter', sans-serif;
@@ -21,14 +26,14 @@ html {
 }
 
 body {
-    background-color: var(--bg-color);
-    background-image: radial-gradient(var(--pattern-color) 1.5px, transparent 1.5px);
+    background-color: var(--bg-main);
+    background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
     background-size: 35px 35px;
-    background-position: 0 0;
     color: var(--black);
     font-family: var(--font-body);
     line-height: 1.5;
     overflow-x: hidden;
+    min-height: 100vh;
 }
 
 a {
@@ -166,8 +171,17 @@ h1, h2, h3, h4 {
     line-height: 1.1;
     font-weight: 700;
     text-transform: uppercase;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.5rem;
     letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 2.5rem;
+    opacity: 0.7;
 }
 
 .strikethrough {
@@ -622,8 +636,8 @@ h1, h2, h3, h4 {
 
 /* ===== AWARDS SECTION ===== */
 .awards-section {
-    max-width: 1000px;
-    margin: 2rem auto 8rem;
+    max-width: 1200px;
+    margin: 4rem auto 8rem;
     padding: 0 5%;
     position: relative;
 }
@@ -650,64 +664,92 @@ h1, h2, h3, h4 {
     text-transform: uppercase;
 }
 
-.awards-list {
+.awards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.award-card {
+    width: calc(33.333% - 1.67rem);
+    min-width: 300px;
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
-}
-
-.award-item {
-    border: 1px solid var(--black);
-    padding: 1.5rem 2rem;
-    display: flex;
-    align-items: center;
     background-color: var(--white);
-    transition: transform 0.2s ease;
+    border: 2px solid var(--black);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 4px 4px 0px var(--black);
+    text-decoration: none;
+    color: var(--black);
 }
 
-.award-item:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+.award-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0px var(--accent-red);
 }
 
-.award-number {
-    background-color: var(--accent-red);
-    color: var(--white);
-    width: 45px;
-    height: 45px;
+.award-image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: top center;
+    border-bottom: 2px solid var(--black);
+    background-color: #f4f4f4;
+}
+
+.award-content {
+    padding: 1.5rem;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.1rem;
-    margin-right: 2rem;
-}
-
-.award-details {
-    flex: 1;
-}
-
-.award-title {
-    font-size: 1.1rem;
-    margin-bottom: 3px;
-}
-
-.award-subtitle {
-    font-size: 0.85rem;
-    color: #555;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .award-meta {
-    text-align: right;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
 }
 
 .award-category {
-    display: inline-block;
-    margin-right: 1rem;
+    background-color: var(--accent-red);
+    color: var(--white);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid var(--black);
+}
+
+.award-year {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--black);
+    font-family: var(--font-heading);
+    background-color: var(--bg-main);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--black);
+}
+
+.award-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    color: var(--pure-black);
+}
+
+.award-subtitle {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 500;
 }
 
 /* Red Star Decorations */
@@ -809,9 +851,43 @@ h1, h2, h3, h4 {
     margin-top: 3rem;
 }
 
-.btn-large {
-    padding: 15px 40px;
-    font-size: 1rem;
+.btn-view-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 42px;
+    font-size: 1.05rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--black);
+    background-color: var(--white);
+    border: 2px solid var(--black);
+    border-radius: 50px;
+    box-shadow: 4px 4px 0px var(--black);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 1rem;
+}
+
+.btn-view-all:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0px var(--accent-red);
+    background-color: var(--black);
+    color: var(--white);
+}
+
+.btn-view-all i {
+    transition: transform 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.btn-view-all:hover i {
+    transform: translateX(6px);
+    color: var(--accent-red);
 }
 
 /* ===== CONTACT SECTION ===== */
@@ -1004,7 +1080,7 @@ h1, h2, h3, h4 {
         right: -100%;
         width: 100%;
         height: 100vh;
-        background: var(--bg-color);
+        background: var(--bg-main);
         align-items: center;
         justify-content: center;
         transition: 0.4s ease-in-out;
