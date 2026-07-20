@@ -13,6 +13,10 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+
+    <!-- Lanyard Web Component -->
+    <link rel="stylesheet" href="lanyard-builder/dist/assets/index.css">
+    <script type="module" src="lanyard-builder/dist/lanyard-bundle.js"></script>
 </head>
 
 <body>
@@ -97,21 +101,21 @@
             <!-- First Set -->
             <div class="ticker-content">
                 <span><span class="dot">■</span> DESIGN</span>
-                <span><span class="dot">■</span> BRANDING</span>
+                <span><span class="dot">■</span> WEB DEV</span>
                 <span><span class="dot">■</span> DEVELOPMENT</span>
-                <span><span class="dot">■</span> STRATEGY</span>
+                <span><span class="dot">■</span> PROBLEM SOLVING</span>
                 <span><span class="dot">■</span> PRODUCT DESIGN</span>
-                <span><span class="dot">■</span> MOTION GRAPHIC</span>
+                <span><span class="dot">■</span> SOFTWARE ENGINEERING</span>
                 <span><span class="dot">■</span> ART DIRECTION</span>
             </div>
             <!-- Duplicated Set for Seamless Looping -->
             <div class="ticker-content">
                 <span><span class="dot">■</span> DESIGN</span>
-                <span><span class="dot">■</span> BRANDING</span>
+                <span><span class="dot">■</span> WEB DEV</span>
                 <span><span class="dot">■</span> DEVELOPMENT</span>
-                <span><span class="dot">■</span> STRATEGY</span>
+                <span><span class="dot">■</span> PROBLEM SOLVING</span>
                 <span><span class="dot">■</span> PRODUCT DESIGN</span>
-                <span><span class="dot">■</span> MOTION GRAPHIC</span>
+                <span><span class="dot">■</span> SOFTWARE ENGINEERING</span>
                 <span><span class="dot">■</span> ART DIRECTION</span>
             </div>
         </div>
@@ -120,21 +124,11 @@
     <!-- ABOUT SECTION -->
     <section id="about" class="about-section">
         <div class="about-container">
-            <!-- Cool 3D Hover Card -->
-            <div class="about-card-container">
-                <div class="hover-card" id="aboutCard">
-                    <div class="card-glow"></div>
-                    <div class="card-particles"></div>
-                    <div class="card-content">
-                        <div class="card-info">
-                            <h3>Ryuta</h3>
-                            <p>Software Engineer</p>
-                        </div>
-                        <div class="card-image-wrapper">
-                            <img src="poto/WhatsApp Image 2026-03-17 at 12.49.37.jpeg" alt="Ryuta">
-                        </div>
-                    </div>
-                </div>
+            <!-- React Lanyard Web Component -->
+            <div class="about-card-container lanyard-container" id="lanyard-container">
+                <template id="lanyard-template">
+                    <my-lanyard position="[0, -4, 20]" gravity="[0, -40, 0]" transparent="true" lanyard-width="2.5" front-image="poto/KTM-RYUTA SILMI MUHAMAD.png" back-image="poto/Back Side ktm.png" lanyard-image="poto/ryu logo white.png"></my-lanyard>
+                </template>
             </div>
 
             <!-- Original Text Content -->
@@ -146,7 +140,7 @@
 
                 <div class="about-content">
                     <p class="highlight-text">I craft digital products that look good and work seamlessly.</p>
-                    <p class="body-text">Halo! Saya Ryuta, seorang Product Designer yang hobi 'ngoding'.
+                    <p class="body-text">Haii! Saya Ryuta, saya adalah seorang mahasiswa POLITEKNIK IDN dan juga seorang Product Designer yang hobi 'ngoding'.
                         Biasanya orang pilih salah satu, tapi saya lebih suka pakai dua-duanya biar nggak ada drama
                         antara tim desain dan tim dev.
                         Dari riset user sampai debugging kode tengah malam, saya nikmatin setiap prosesnya.
@@ -197,7 +191,6 @@
         <p>RECOGNITIONS & ACCOMPLISHMENTS</p>
     </div>
 
-    <!-- Berubah jadi grid -->
     <div class="awards-grid">
         
         <!-- Award Item 1 -->
@@ -364,6 +357,12 @@
     <button id="scrollToTopBtn" class="scroll-to-top" aria-label="Scroll to top">
         <i class="fa-solid fa-arrow-up"></i>
     </button>
+
+    <!-- IMAGE ZOOM MODAL -->
+    <div id="imageModal" class="image-modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="zoomedImage">
+    </div>
 
     <!-- TYPING EFFECT SCRIPT -->
     <script>
@@ -544,6 +543,53 @@
                 glow.style.opacity = '1';
             });
         }
+
+        // 5. Lazy Load Lanyard (Trigger fall animation on scroll)
+        const lanyardContainer = document.getElementById('lanyard-container');
+        const lanyardTemplate = document.getElementById('lanyard-template');
+        if (lanyardContainer && lanyardTemplate) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        lanyardContainer.appendChild(lanyardTemplate.content.cloneNode(true));
+                        obs.disconnect();
+                    }
+                });
+            }, { threshold: 0.2 });
+            observer.observe(lanyardContainer);
+        }
+
+        // 6. Image Zoom / Lightbox for Projects
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('zoomedImage');
+        const closeBtn = document.querySelector('.close-modal');
+        const projectImages = document.querySelectorAll('.project-image img');
+
+        projectImages.forEach(img => {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', function() {
+                modal.style.display = "flex";
+                modalImg.src = this.src;
+                setTimeout(() => {
+                    modal.classList.add('show');
+                }, 10);
+            });
+        });
+
+        // Close modal when clicking close button or outside the image
+        const closeModal = () => {
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = "none";
+            }, 300);
+        };
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
     </script>
 </body>
 

@@ -185,8 +185,9 @@ h1, h2, h3, h4 {
 }
 
 .strikethrough {
-    text-decoration: line-through;
+    text-decoration: underline;
     text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
     opacity: 0.8;
 }
 
@@ -1025,6 +1026,58 @@ h1, h2, h3, h4 {
     transform: translateY(-5px);
 }
 
+/* ===== IMAGE ZOOM MODAL ===== */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    padding-top: 20px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-modal.show {
+    opacity: 1;
+}
+
+.image-modal .modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.image-modal.show .modal-content {
+    transform: scale(1);
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 1001;
+}
+
+.close-modal:hover {
+    color: var(--accent-red);
+}
 
 /* ===== RESPONSIVE DESIGN ===== */
 @media (max-width: 992px) {
@@ -1149,3 +1202,21 @@ h1, h2, h3, h4 {
         gap: 2rem;
     }
 }
+
+/* Lanyard Container Styles */
+.lanyard-container {
+    width: 100%;
+    height: 600px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    margin-top: 2rem;
+}
+my-lanyard {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
