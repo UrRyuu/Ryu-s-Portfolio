@@ -62,7 +62,9 @@
     .vp-page__headline,
     .vp-card__thumb,
     .api-run-btn,
-    .split-char {
+    .split-char,
+    .contact-social-link,
+    .contact-social-arrow {
         transition: none !important;
     }
 }
