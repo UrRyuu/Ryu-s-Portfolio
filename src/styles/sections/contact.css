@@ -156,29 +156,36 @@
 }
 
 .contact-submit:disabled {
-    opacity: 0.65;
+    opacity: 0.6;
     cursor: wait;
 }
 
-.form-status {
-    display: none;
-    margin: 0.25rem 0 0;
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    border-radius: 8px;
+.contact-status {
+    margin: 0.5rem 0 0;
+    min-height: 1.4em;
+    font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.72);
+    transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-.form-status.success {
-    background-color: #14532d;
-    color: #dcfce7;
-    border: 1px solid #22c55e;
+.contact-status[hidden] {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
 }
 
-.form-status.error {
-    background-color: #7f1d1d;
-    color: #fee2e2;
-    border: 1px solid #ef4444;
+.contact-status.is-success {
+    color: #4ade80;
+    opacity: 1;
+}
+
+.contact-status.is-error {
+    color: #ea5838;
+    opacity: 1;
 }
 
 @media (max-width: 767.98px) {

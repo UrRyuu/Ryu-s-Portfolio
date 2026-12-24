@@ -13,6 +13,9 @@ yarn-debug.log*
 yarn-error.log*
 
 # Local environment & OS/Editor files
+.env
+.env.*
+!.env.example
 *.local
 .DS_Store
 Thumbs.db
