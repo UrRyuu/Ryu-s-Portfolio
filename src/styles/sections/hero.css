@@ -48,19 +48,24 @@
         min-height: 100svh;
         justify-content: center;
         margin-bottom: 0;
-        padding: calc(max(0.75rem, env(safe-area-inset-top)) + 4.5rem)
-            max(1rem, env(safe-area-inset-right))
+        padding: calc(max(0.75rem, env(safe-area-inset-top)) + 4.25rem)
+            max(1.25rem, env(safe-area-inset-right))
             calc(max(1.25rem, env(safe-area-inset-bottom)) + 5rem)
-            max(1rem, env(safe-area-inset-left));
+            max(1.25rem, env(safe-area-inset-left));
     }
 
     .hero-tagline {
-        margin: 0;
+        margin: 0 0 clamp(1.5rem, 3.5vh, 2rem);
+        font-size: clamp(0.75rem, 3.2vw, 0.92rem);
+        line-height: 1.5;
     }
 
     .hero-title {
-        font-size: clamp(2.15rem, 13.8vw, 6.5rem);
-        margin: clamp(1.25rem, 3.8vh, 2.25rem) 0 0;
+        font-size: clamp(3.6rem, 22vw, 5.8rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        gap: 0.04em;
+        margin: 0;
     }
 
     .hero .hero-scroll-indicator {

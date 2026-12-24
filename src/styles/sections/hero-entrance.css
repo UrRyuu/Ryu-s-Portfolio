@@ -17,6 +17,35 @@
     white-space: nowrap;
 }
 
+.hero-word {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.hero-word-space {
+    display: inline;
+}
+
+@media (max-width: 767.98px) {
+    .hero-line-mask {
+        padding-top: 0.12em;
+        margin-top: -0.12em;
+        padding-bottom: 0.2em;
+        margin-bottom: -0.2em;
+    }
+
+    .hero-line {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.04em;
+    }
+
+    .hero-word-space {
+        display: none;
+    }
+}
+
 .hero-line--primary {
     color: var(--pure-black);
 }
