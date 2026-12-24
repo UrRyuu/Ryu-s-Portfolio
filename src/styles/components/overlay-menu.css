@@ -1,0 +1,330 @@
+/* ===== REACT BITS STAGGERED MENU DRAWER ===== */
+html.menu-open,
+body.menu-open {
+    overflow: hidden;
+}
+
+.menu-overlay.sm-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 0.42s;
+}
+
+.menu-overlay.sm-wrapper.menu-overlay--open {
+    visibility: visible;
+    pointer-events: auto;
+    transition: visibility 0s linear 0s;
+}
+
+.sm-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    cursor: pointer;
+}
+
+.menu-overlay--open .sm-backdrop {
+    opacity: 1;
+    transition: opacity 0.35s ease;
+}
+
+.sm-prelayers {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: clamp(290px, 38vw, 440px);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sm-prelayer {
+    position: absolute;
+    inset: 0;
+    transform: translateX(100%);
+    will-change: transform;
+    transition: transform 0.32s cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+.sm-prelayer--dark {
+    background: #1c1c1e;
+    transition-delay: 0.08s;
+}
+
+.sm-prelayer--accent {
+    background: var(--accent-red);
+    transition-delay: 0.04s;
+}
+
+.menu-overlay--open .sm-prelayer {
+    transform: translateX(0);
+    transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-overlay--open .sm-prelayer--dark {
+    transition-delay: 0s;
+}
+
+.menu-overlay--open .sm-prelayer--accent {
+    transition-delay: 0.07s;
+}
+
+.sm-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    width: clamp(290px, 38vw, 440px);
+    background: rgba(10, 10, 10, 0.96);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    padding: 6.5rem clamp(1.75rem, 3.2vw, 2.75rem) 2.5rem;
+    overflow-y: auto;
+    transform: translateX(100%);
+    will-change: transform;
+    transition: transform 0.3s cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+.menu-overlay--open .sm-panel {
+    transform: translateX(0);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+}
+
+.sm-panel-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sm-panel-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    counter-reset: smItem;
+}
+
+.sm-panel-itemWrap {
+    position: relative;
+    overflow: hidden;
+    line-height: 1.05;
+    padding: 6px 10px;
+    margin: -6px -10px;
+}
+
+.sm-panel-item {
+    position: relative;
+    display: inline-block;
+    padding-right: 2.3rem;
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 4.4vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.22s ease;
+    --sm-num-opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sm-panel-item:hover {
+        color: var(--accent-red);
+    }
+}
+
+.sm-panel-item:focus-visible {
+    outline: 3px solid var(--accent-red);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.sm-cta:focus-visible,
+.sm-contact-link:focus-visible {
+    outline: 3px solid var(--accent-red);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.sm-panel-itemLabel {
+    display: inline-block;
+    transform-origin: 50% 100%;
+    transform: translateY(140%) rotate(10deg);
+    will-change: transform;
+    transition: transform 0.25s ease;
+}
+
+.menu-overlay--open .sm-panel-itemLabel {
+    transform: translateY(0) rotate(0deg);
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-overlay--open .sm-panel-itemWrap:nth-child(1) .sm-panel-itemLabel { transition-delay: 0.24s; }
+.menu-overlay--open .sm-panel-itemWrap:nth-child(2) .sm-panel-itemLabel { transition-delay: 0.32s; }
+.menu-overlay--open .sm-panel-itemWrap:nth-child(3) .sm-panel-itemLabel { transition-delay: 0.40s; }
+.menu-overlay--open .sm-panel-itemWrap:nth-child(4) .sm-panel-itemLabel { transition-delay: 0.48s; }
+.menu-overlay--open .sm-panel-itemWrap:nth-child(5) .sm-panel-itemLabel { transition-delay: 0.56s; }
+
+.sm-panel-list[data-numbering] .sm-panel-item::after {
+    counter-increment: smItem;
+    content: counter(smItem, decimal-leading-zero);
+    position: absolute;
+    top: 0.14em;
+    right: 0;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent-red);
+    letter-spacing: 0;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.menu-overlay--open .sm-panel-list[data-numbering] .sm-panel-item::after {
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.menu-overlay--open .sm-panel-itemWrap:nth-child(1) .sm-panel-item::after { transition-delay: 0.36s; }
+.menu-overlay--open .sm-panel-itemWrap:nth-child(2) .sm-panel-item::after { transition-delay: 0.44s; }
+.menu-overlay--open .sm-panel-itemWrap:nth-child(3) .sm-panel-item::after { transition-delay: 0.52s; }
+.menu-overlay--open .sm-panel-itemWrap:nth-child(4) .sm-panel-item::after { transition-delay: 0.60s; }
+.menu-overlay--open .sm-panel-itemWrap:nth-child(5) .sm-panel-item::after { transition-delay: 0.68s; }
+
+.sm-footer {
+    margin-top: auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.menu-overlay--open .sm-footer {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease 0.54s, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.54s;
+}
+
+.sm-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.78rem 1.85rem;
+    border: 2px solid var(--white);
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sm-cta:hover {
+        background-color: var(--accent-red);
+        border-color: var(--accent-red);
+        color: var(--white);
+    }
+
+    .sm-contact-link:hover {
+        color: var(--accent-red);
+    }
+}
+
+.sm-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.sm-contact-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-red);
+}
+
+.sm-contact-link {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.sm-contact-meta {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #b5b5b5;
+}
+
+@media (max-width: 1024px) {
+    .sm-prelayers,
+    .sm-panel {
+        width: 100%;
+        border-left: none;
+    }
+
+    .sm-panel {
+        min-height: 100svh;
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: calc(max(0.75rem, env(safe-area-inset-top)) + 5.25rem)
+            max(1.5rem, env(safe-area-inset-right))
+            max(2.25rem, env(safe-area-inset-bottom))
+            max(1.5rem, env(safe-area-inset-left));
+    }
+
+    .sm-panel-item {
+        font-size: clamp(2.35rem, 10.5vw, 3.6rem);
+    }
+}
+
+@media (max-height: 540px) and (max-width: 1023.98px) {
+    .sm-panel {
+        padding-top: calc(max(0.75rem, env(safe-area-inset-top)) + 4.25rem);
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+
+    .sm-panel-inner {
+        gap: 1.25rem;
+    }
+
+    .sm-panel-list {
+        gap: 0.35rem;
+    }
+
+    .sm-panel-item {
+        font-size: clamp(1.9rem, 7vw, 2.5rem);
+    }
+}
+
+

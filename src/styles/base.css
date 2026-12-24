@@ -1,0 +1,99 @@
+:root {
+    --bg-main: #f8f9fa;
+    --bg-color: #f8f9fa;
+    --accent-red: #ea5033;
+    --pure-black: #000000;
+    --black: #111111;
+    --white: #ffffff;
+    --gray: #e0e0e0;
+    
+    --border-thick: 3px solid var(--black);
+    --shadow-neo: 6px 6px 0px var(--black);
+    --shadow-neo-sm: 4px 4px 0px var(--black);
+    
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    background-color: var(--bg-main);
+    background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+    background-size: 35px 35px;
+    color: var(--black);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    overflow-x: clip;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+/* Icons / Decorations */
+.icon-star {
+    color: var(--accent-red);
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Typography styles */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--pure-black);
+}
+
+/* Button styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline {
+    border: 1px solid var(--black);
+    color: var(--black);
+    background: transparent;
+}
+
+.btn-black {
+    border: 1px solid var(--black);
+    background: var(--black);
+    color: var(--white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-outline:hover {
+        background: var(--black);
+        color: var(--white);
+    }
+
+    .btn-black:hover {
+        background: transparent;
+        color: var(--black);
+    }
+}
+
+

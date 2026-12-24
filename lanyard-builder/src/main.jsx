@@ -3,20 +3,31 @@ import ReactDOM from 'react-dom/client';
 import r2wc from 'react-to-webcomponent';
 import Lanyard from './components/Lanyard/Lanyard.jsx';
 
-// Ensure the Lanyard.css is imported
 import './components/Lanyard/Lanyard.css';
 
 const LanyardWebComponent = r2wc(Lanyard, React, ReactDOM, {
   props: {
-    position: 'json',
-    gravity: 'json',
-    fov: 'number',
-    transparent: 'boolean',
     frontImage: 'string',
     backImage: 'string',
     imageFit: 'string',
-    lanyardImage: 'string',
-    lanyardWidth: 'number'
+    cardColor: 'string',
+    orientation: 'string',
+    finish: 'string',
+    cornerRadius: 'number',
+    size: 'number',
+    anchor: 'string',
+    strapLength: 'number',
+    strapImage: 'string',
+    strapColor: 'string',
+    strapWidth: 'number',
+    metal: 'string',
+    gravity: 'number',
+    damping: 'number',
+    elasticity: 'number',
+    breeze: 'number',
+    interactive: 'boolean',
+    intro: 'boolean',
+    label: 'string'
   }
 });
 

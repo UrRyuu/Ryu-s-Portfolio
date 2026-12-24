@@ -1,0 +1,194 @@
+/* ===== LIQUID DRAG SHOWCASE (REACT BITS) ===== */
+.liquid-project-shell {
+    position: relative;
+    border: 2px solid var(--black);
+    border-radius: 28px;
+    overflow: hidden;
+    background-color: #d7e3dc;
+    box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.28);
+}
+
+.liquid-drag {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.62;
+    min-height: 540px;
+    max-height: 82vh;
+    overflow: hidden;
+    container-type: size;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    background-color: #d7e3dc;
+}
+
+.liquid-drag:focus-visible {
+    outline: 3px solid var(--accent-red);
+    outline-offset: -3px;
+}
+
+.liquid-drag__canvas,
+.liquid-drag__fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.liquid-drag__fallback {
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.6), transparent 75%);
+}
+
+.liquid-drag__fallback-title {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: min(8.5cqw, 14cqh);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.liquid-drag__fallback-img {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    width: min(74cqw, 124cqh);
+    height: auto;
+    max-height: 64cqh;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    border-radius: 14px;
+    box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.35);
+}
+
+.liquid-drag__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.liquid-drag__arrow {
+    position: absolute;
+    top: 51%;
+    transform: translateY(-50%);
+    width: clamp(38px, 7.5cqh, 52px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(#ffffff, #ededed);
+    color: var(--black);
+    border-radius: 50%;
+    border: 2px solid var(--black);
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 160ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease;
+    z-index: 2;
+}
+
+.liquid-drag__arrow::before {
+    content: '';
+    position: absolute;
+    width: max(44px, 100%);
+    height: max(44px, 100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .liquid-drag__arrow:hover {
+        transform: translateY(-50%) scale(1.06);
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+        color: var(--white);
+    }
+}
+
+.liquid-drag__arrow:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.liquid-drag__arrow:focus-visible {
+    outline: 3px solid var(--accent-red);
+    outline-offset: 3px;
+}
+
+.liquid-drag__prev {
+    left: 2.2%;
+}
+
+.liquid-drag__next {
+    right: 2.2%;
+}
+
+.liquid-project-actions {
+    position: absolute;
+    right: clamp(20px, 2.8%, 36px);
+    bottom: clamp(18px, 4.2%, 30px);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.liquid-project-bar__btn {
+    margin-top: 0;
+    white-space: nowrap;
+    background-color: var(--white);
+    color: var(--black);
+    border-color: var(--black);
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.35);
+}
+
+.liquid-project-bar__btn[hidden] {
+    display: none;
+}
+
+.btn-view-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 42px;
+    font-size: 1.05rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--black);
+    background-color: var(--white);
+    border: 2px solid var(--black);
+    border-radius: 50px;
+    box-shadow: 4px 4px 0px var(--black);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 1rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-view-all:hover {
+        transform: translate(-4px, -4px);
+        box-shadow: 8px 8px 0px var(--accent-red);
+        background-color: var(--black);
+        color: var(--white);
+    }
+
+    .btn-view-all:hover i {
+        transform: translateX(6px);
+        color: var(--accent-red);
+    }
+}
+
+.btn-view-all i {
+    transition: transform 0.3s ease;
+    font-size: 1.1rem;
+}
+

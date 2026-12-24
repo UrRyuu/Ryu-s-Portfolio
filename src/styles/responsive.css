@@ -1,0 +1,157 @@
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 4rem;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .lanyard-container {
+        width: 100%;
+        max-width: 100%;
+        height: 500px;
+        margin: 0 auto;
+    }
+
+    .about-text-content {
+        max-width: 100%;
+    }
+}
+
+/* Mobile About 2-row CSS Grid (< 768px); keeps >= 768px untouched */
+@media (max-width: 767.98px) {
+    .hero {
+        gap: 0;
+    }
+
+    .about-container {
+        display: block;
+        width: 100%;
+    }
+
+    .about-text-content {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .lanyard-container {
+        position: absolute;
+        z-index: 2;
+        margin: 0;
+        width: 136px;
+        height: 244px;
+        overflow: visible;
+        touch-action: pan-y;
+    }
+}
+
+@media (max-width: 768px) {
+    .stack-card__top {
+        padding: 0.6rem 1.1rem;
+        min-height: 36px;
+        font-size: 0.78rem;
+        gap: 0.65rem;
+    }
+
+    .stack-card__category {
+        display: none;
+    }
+
+    .stack-card__body,
+    .stack-card__body--cert {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+        padding: 1.15rem 1.15rem 1.35rem;
+        height: auto;
+        min-height: auto;
+    }
+
+    .stack-card__media {
+        order: -1;
+        aspect-ratio: 196 / 100;
+        border-radius: 12px;
+    }
+
+    .stack-card__media--cert {
+        aspect-ratio: 3 / 2;
+        max-height: none;
+        height: auto;
+        width: 100%;
+        justify-self: stretch;
+    }
+
+    .stack-card__content {
+        gap: 0.6rem;
+    }
+
+    .stack-card__content h3 {
+        font-size: 1.35rem;
+    }
+
+    .scroll-stack-card {
+        border-radius: 22px;
+    }
+
+    .liquid-project-shell {
+        border-radius: 22px;
+    }
+
+    .project-section {
+        margin-top: 6rem;
+        padding-top: 1.5rem;
+    }
+
+    .liquid-drag {
+        aspect-ratio: 1.05;
+        min-height: 350px;
+        max-height: none;
+    }
+
+    .liquid-drag__arrow {
+        top: auto;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        transform: none;
+        width: 38px;
+    }
+
+    .liquid-drag__arrow:active {
+        transform: scale(0.95);
+    }
+
+    .liquid-project-actions {
+        left: 50%;
+        right: auto;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        max-width: calc(100vw - 24px);
+        justify-content: center;
+    }
+
+    .liquid-project-bar__btn {
+        min-height: 44px;
+        padding: 0.6rem 1.05rem;
+        font-size: 0.74rem;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (max-width: 768px) {
+    .liquid-drag__arrow:hover {
+        transform: scale(1.06);
+    }
+}
+
+@media (max-width: 360px) {
+    .liquid-project-bar__btn {
+        padding: 0.55rem 0.85rem;
+        font-size: 0.7rem;
+    }
+}
+
+

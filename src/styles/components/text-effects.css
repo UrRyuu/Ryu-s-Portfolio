@@ -1,0 +1,88 @@
+/* Scroll Float Heading (React Bits inspired) */
+.scroll-float {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+}
+
+.scroll-float-text {
+    display: inline-block;
+    text-align: left;
+}
+
+.scroll-float-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.scroll-float-char {
+    display: inline-block;
+    transform-origin: 50% 0%;
+    will-change: transform, opacity;
+}
+
+.scroll-float-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Text Type Heading (React Bits inspired) */
+.text-type {
+    position: relative;
+    display: inline-block;
+    min-height: 1.08em;
+    text-align: left;
+}
+
+.text-type__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.text-type__content {
+    display: inline-flex;
+    align-items: baseline;
+}
+
+.text-type__cursor--bar {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.08em;
+    color: var(--accent-red);
+}
+
+.text-type__shape {
+    display: inline-block;
+    width: max(4px, 0.08em);
+    height: 0.88em;
+    background-color: currentColor;
+    border-radius: 2px;
+    transform: translateY(0.06em);
+}
+
+.text-type__cursor--blink {
+    animation: text-type-blink 0.9s steps(2, start) infinite;
+}
+
+.text-type__cursor--static {
+    display: none;
+}
+
+@keyframes text-type-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+

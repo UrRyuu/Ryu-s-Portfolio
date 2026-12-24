@@ -1,0 +1,23 @@
+/* Lanyard Container Styles */
+.lanyard-container {
+    width: 100%;
+    height: 620px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 0;
+}
+my-lanyard {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@media (max-width: 1023.98px) {
+    .lanyard-container {
+        touch-action: pan-y;
+    }
+}
+

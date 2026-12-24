@@ -1,11 +1,19 @@
-.lanyard-wrapper {
+.lanyard {
   position: relative;
-  z-index: 0;
   width: 100%;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transform: scale(1);
-  transform-origin: center;
+  height: 100%;
+  overflow: hidden;
+  outline: none;
+}
+
+.lanyard:focus-visible {
+  outline: 2px solid #ea5033;
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+
+.lanyard-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }

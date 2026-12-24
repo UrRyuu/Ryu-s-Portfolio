@@ -1,0 +1,117 @@
+
+.hero-line-mask {
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+    text-align: center;
+    padding-top: 0.08em;
+    margin-top: -0.08em;
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
+}
+
+.hero-line {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.hero-line--primary {
+    color: var(--pure-black);
+}
+
+.hero-line--accent {
+    color: var(--accent-red);
+}
+
+.hero-logo-entrance-copy {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    filter: brightness(0);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ===== HERO MASKED LINE RISE ENTRANCE ===== */
+.hero--entering .hero-tagline {
+    will-change: transform, opacity;
+    animation: heroTaglineFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+}
+
+.hero--entering .hero-line--primary {
+    will-change: transform;
+    animation: heroLineRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.hero--entering .hero-line--accent {
+    will-change: transform;
+    animation: heroLineRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.hero--entering .hero-line--settled {
+    animation: none;
+    transform: none;
+    will-change: auto;
+}
+
+.hero-scroll-indicator--entering {
+    will-change: opacity;
+    animation: heroIndicatorFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+}
+
+@keyframes heroTaglineFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroLineRise {
+    0% {
+        transform: translateY(115%);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroIndicatorFadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.hero-logo-slot {
+    position: relative;
+    display: inline-block;
+    height: 0.73em;
+    aspect-ratio: 280 / 343;
+    vertical-align: baseline;
+    transform: translateY(0em);
+    margin-left: 0.035em;
+    margin-right: 0.01em;
+    flex-shrink: 0;
+}
+
+.hero-logo-ghost {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.13;
+    filter: brightness(0);
+    pointer-events: none;
+    user-select: none;
+}

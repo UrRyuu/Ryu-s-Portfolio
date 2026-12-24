@@ -1,0 +1,69 @@
+@media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .menu-overlay.sm-wrapper,
+    .sm-backdrop,
+    .sm-prelayer,
+    .sm-panel,
+    .sm-panel-itemLabel,
+    .sm-panel-item::after,
+    .sm-footer,
+    .hamburger-line,
+    .menu-toggle,
+    .floating-logo img,
+    .sm-cta,
+    .sm-contact-link {
+        transition: none !important;
+    }
+
+    .text-type__cursor--blink,
+    .hero-scroll-beam {
+        animation: none;
+    }
+
+    .hero-scroll-beam {
+        transform: translateY(50%);
+    }
+
+    .hero--entering .hero-tagline,
+    .hero--entering .hero-line,
+    .hero-scroll-indicator--entering {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        will-change: auto !important;
+    }
+
+    .hero-logo-entrance-copy {
+        display: none !important;
+    }
+
+    .floating-logo--entrance-hidden {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+    .hero-scroll-indicator,
+    .service-tab,
+    .service-tab__num,
+    .spec-panel,
+    .spec-segment__btn,
+    .ui-sim,
+    .ui-sim__nav,
+    .ui-sim__nav-lines i,
+    .ui-sim__kicker,
+    .ui-sim__title,
+    .ui-sim__cta,
+    .ui-sim__card,
+    .vp-sim,
+    .vp-sim__chrome,
+    .vp-sim__bottom,
+    .vp-stand,
+    .vp-page,
+    .vp-page__headline,
+    .vp-card__thumb,
+    .api-run-btn,
+    .split-char {
+        transition: none !important;
+    }
+}
+

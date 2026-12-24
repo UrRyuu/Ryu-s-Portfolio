@@ -1,0 +1,172 @@
+/* ===== ABOUT SECTION ===== */
+.about-section {
+    max-width: 1560px;
+    width: 100%;
+    margin: 0 auto;
+    padding: clamp(8rem, 18vh, 15rem) clamp(1.25rem, 3vw, 3rem) 5rem;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 5rem);
+    align-items: center;
+}
+
+.about-text-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100%;
+}
+
+.about-statement {
+    font-family: var(--font-heading);
+    font-size: clamp(1.55rem, 2.75vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+    color: var(--pure-black);
+    margin: 0;
+}
+
+/* Desktop (>= 768px): keep both text parts merged inline as one paragraph */
+.about-text-content {
+    display: block;
+}
+
+.about-part {
+    display: inline;
+}
+
+.about-lanyard-spacer {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+    .about-section {
+        position: relative;
+        min-height: auto;
+        display: block;
+        margin-top: 0;
+        overflow-x: clip;
+        scroll-margin-top: calc(72px + env(safe-area-inset-top));
+        padding: 36px
+            max(16px, env(safe-area-inset-right))
+            max(68px, env(safe-area-inset-bottom))
+            max(16px, env(safe-area-inset-left));
+    }
+
+    .about-statement {
+        display: block;
+        width: 100%;
+        font-size: clamp(13.5px, 3.6vw, 15.5px);
+        line-height: 1.48;
+        letter-spacing: -0.014em;
+    }
+
+    .about-statement:not(.scroll-reveal--wrapped),
+    .about-statement.scroll-reveal--wrapped > .scroll-reveal-text {
+        display: grid;
+        grid-template-columns: minmax(112px, 38%) minmax(0, 1fr);
+        column-gap: 13px;
+        row-gap: 16px;
+        align-items: center;
+        width: 100%;
+    }
+
+    .about-part--lead {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        display: block;
+    }
+
+    .about-lanyard-spacer {
+        grid-column: 1;
+        grid-row: 2;
+        display: block;
+        width: 100%;
+        height: clamp(210px, 60vw, 260px);
+        margin: 0;
+    }
+
+    .about-part--body {
+        grid-column: 2;
+        grid-row: 2;
+        display: block;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 640px) and (max-width: 767.98px) {
+    .about-section {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .about-statement {
+        font-size: clamp(16px, 2.5vw, 19px);
+        line-height: 1.5;
+    }
+
+    .about-statement:not(.scroll-reveal--wrapped),
+    .about-statement.scroll-reveal--wrapped > .scroll-reveal-text {
+        grid-template-columns: minmax(160px, 36%) minmax(0, 1fr);
+        column-gap: 20px;
+        row-gap: 20px;
+    }
+
+    .about-lanyard-spacer {
+        height: 270px;
+    }
+}
+
+@media (max-width: 340px) {
+    .about-statement {
+        font-size: 12.25px;
+        line-height: 1.46;
+    }
+
+    .about-statement:not(.scroll-reveal--wrapped),
+    .about-statement.scroll-reveal--wrapped > .scroll-reveal-text {
+        grid-template-columns: 108px minmax(0, 1fr);
+        column-gap: 12px;
+        row-gap: 14px;
+    }
+
+    .about-lanyard-spacer {
+        height: 196px;
+    }
+}
+
+.scroll-reveal-text {
+    display: block;
+}
+
+.scroll-reveal-word,
+.scroll-reveal-piece {
+    display: inline-block;
+}
+
+.scroll-reveal-piece {
+    will-change: opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal,
+    .scroll-reveal-piece {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        will-change: auto;
+    }
+}
+
+/* ===== ABOUT CARD DYNAMIC ===== */
+/* NOTE: .about-card-container is actively used by #lanyard-container; .hover-card and card-glow/particle/content/image sub-selectors below are CANDIDATE DEAD CSS */
+.about-card-container {
+    perspective: 1000px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}

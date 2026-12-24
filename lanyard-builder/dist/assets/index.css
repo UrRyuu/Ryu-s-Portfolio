@@ -1,1 +1,1 @@
-.lanyard-wrapper{z-index:0;transform-origin:50%;justify-content:center;align-items:center;width:100%;height:100vh;display:flex;position:relative;transform:scale(1)}
+.lanyard{outline:none;width:100%;height:100%;position:relative;overflow:hidden}.lanyard:focus-visible{outline-offset:-4px;border-radius:12px;outline:2px solid #ea5033}.lanyard-canvas{width:100%;height:100%;display:block}

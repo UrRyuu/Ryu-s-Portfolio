@@ -1,0 +1,40 @@
+/* ===== SINGLE FLOATING LOGO ===== */
+.floating-logo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: top left;
+    will-change: transform;
+    cursor: pointer;
+    text-decoration: none;
+    transition: none;
+}
+
+.floating-logo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    filter: brightness(0);
+    transition: filter 0.3s ease;
+}
+
+.floating-logo--inverted img {
+    filter: brightness(0) invert(1);
+}
+
+.floating-logo--entrance-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.floating-logo:focus-visible {
+    outline: 3px solid var(--accent-red);
+    outline-offset: 6px;
+    border-radius: 8px;
+}
+
