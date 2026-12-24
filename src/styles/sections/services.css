@@ -604,9 +604,15 @@
     display: inline;
 }
 
+@media (max-width: 767.98px) {
+    .services-section {
+        padding-top: 32px;
+    }
+}
+
 @media (max-width: 639px) {
     .services-section {
-        padding: 4rem max(1.1rem, env(safe-area-inset-right)) 4rem max(1.1rem, env(safe-area-inset-left));
+        padding: 32px max(1.1rem, env(safe-area-inset-right)) 4rem max(1.1rem, env(safe-area-inset-left));
     }
 
     .services-tabs {
